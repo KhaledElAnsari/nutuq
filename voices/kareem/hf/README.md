@@ -21,6 +21,8 @@ tags:
 
 **▶ Try it live at [nutuq.khaledelansari.com](https://nutuq.khaledelansari.com/?utm_source=hf_model)**
 
+📖 **[The full story](PORT.md)**: what was changed, fixed and added against the original, and how each change was checked.
+
 Piper's Arabic voice `ar_JO-kareem-medium` from
 [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices/tree/main/ar/ar_JO/kareem/medium) (VITS, one male
 voice, 22,050 Hz), ready to run in the browser on the user's device with onnxruntime-web. Part of

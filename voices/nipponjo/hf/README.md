@@ -21,6 +21,8 @@ tags:
 
 **▶ Try it live at [nutuq.khaledelansari.com](https://nutuq.khaledelansari.com/?utm_source=hf_model)**
 
+📖 **[The full story](PORT.md)**: what was changed, fixed and added against the original, and how each change was checked.
+
 nipponjo's Arabic TTS from [tts_arabic](https://github.com/nipponjo/tts_arabic) (Mixer-TTS-128 acoustic model + Vocos
 22 kHz vocoder, four speakers, 22,050 Hz), ready to run in the browser on the user's device with onnxruntime-web.
 Part of [Nutuq](https://nutuq.khaledelansari.com), Arabic text-to-speech in the browser with word timings.

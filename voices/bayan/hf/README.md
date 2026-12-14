@@ -23,6 +23,8 @@ tags:
 
 **▶ Try it live at [nutuq.khaledelansari.com](https://nutuq.khaledelansari.com/?utm_source=hf_model)**
 
+📖 **[The full story](PORT.md)**: what was changed, fixed and added against the original, and how each change was checked.
+
 [anwar-dev/Bayan-Arabic-TTS-v1.0](https://huggingface.co/anwar-dev/Bayan-Arabic-TTS-v1.0) (MagpieTTS, voice «مراد»,
 22,050 Hz) exported from NeMo to ONNX to run in the browser on the user's device with onnxruntime-web. Part of
 [Nutuq](https://nutuq.khaledelansari.com), Arabic text-to-speech in the browser with word timings.
