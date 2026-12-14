@@ -26,7 +26,7 @@ tags:
 Piper's Arabic voice `ar_JO-kareem-medium` from
 [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices/tree/main/ar/ar_JO/kareem/medium) (VITS, one male
 voice, 22,050 Hz), ready to run in the browser on the user's device with onnxruntime-web. Part of
-[Nutuq](https://nutuq.khaledelansari.com), Arabic text-to-speech in the browser with word timings.
+[Nutuq](https://nutuq.khaledelansari.com), Arabic text-to-speech in the browser.
 
 The weights are Piper's, unchanged. The graph gets one extra output, `durations` (frames per phoneme), which gives
 word timings. Piper's Arabic front end (libtashkeel diacritizer + espeak-ng) runs in the browser too, and gives the

@@ -2,7 +2,7 @@
 
 **▶ Try it live at [nutuq.khaledelansari.com](https://nutuq.khaledelansari.com)**
 
-Arabic text-to-speech that runs in the browser, on the user's device, with word timings. No server: the model is
+Arabic text-to-speech that runs in the browser, on the user's device. No server: the model is
 downloaded once from Hugging Face, cached by the browser, and run with onnxruntime-web on WebGPU or WebAssembly.
 
 ```bash
