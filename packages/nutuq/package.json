@@ -1,6 +1,6 @@
 {
   "name": "nutuq",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Arabic text-to-speech in the browser, on the user's device, with word timings.",
   "type": "module",
   "main": "./src/index.js",
