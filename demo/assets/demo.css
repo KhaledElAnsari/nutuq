@@ -10,6 +10,8 @@
   --accent: #3b82f6;      /* blue */
   --link: #38bdf8;        /* sky, readable on navy */
   --on: #fde68a;
+  --tip-green: #22c55e;   --tip-green-text: #4ade80;   /* banners: green-500 edge, green-400 label */
+  --tip-yellow: #eab308;  --tip-yellow-text: #facc15;  /* yellow-500 edge, yellow-400 label */
   --font: "Readex Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
   --radius: 14px;
   color-scheme: dark;
@@ -24,6 +26,8 @@
     --muted: #475569;     /* slate-600: secondary text on white */
     --link: #2563eb;
     --on: #fef08a;
+    --tip-green-text: #15803d;   /* green-700: readable on white */
+    --tip-yellow-text: #a16207;  /* yellow-700 */
     color-scheme: light;
   }
 }
@@ -37,6 +41,17 @@ body {
 }
 a { color: var(--link); }
 .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+
+/* "Beta" ribbon across the top-right corner. The box clips the rotated band; clicks pass through to the nav. */
+.ribbon { position: absolute; top: 0; right: 0; width: 120px; height: 120px; overflow: hidden; pointer-events: none; z-index: 10; }
+.ribbon span {
+  position: absolute; top: 26px; right: -38px; width: 160px; transform: rotate(45deg);
+  background: #2563eb; color: #ffffff; text-align: center;  /* blue-600: white text stays readable */
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 4px 0;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.25);
+}
+@media (max-width: 600px) { .ribbon { width: 90px; height: 90px; } .ribbon span { top: 18px; right: -44px; font-size: 0.7rem; } }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 header.top { display: flex; align-items: center; gap: 12px; padding-block: 4px; }
 header.top .logo { display: block; line-height: 0; }
@@ -68,12 +83,17 @@ header.top nav a:hover { color: var(--text); }
 .settings label, .controls label { color: var(--muted); font-size: 0.92rem; display: flex; align-items: center; gap: 8px; }
 .settings .note { margin: 6px 0 0; min-height: 0; }
 .browser-tip {
+  --tip: var(--accent); --tip-text: var(--link);
   margin: 0 0 16px; padding: 12px 16px;
-  border: 1px solid var(--accent); border-inline-start-width: 4px; border-radius: var(--radius);
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border: 1px solid var(--tip); border-inline-start-width: 4px; border-radius: var(--radius);
+  background: color-mix(in srgb, var(--tip) 14%, transparent);
   color: var(--text); font-size: 1rem; line-height: 1.5;
 }
-.browser-tip b { color: var(--link); }
+.browser-tip.green { --tip: var(--tip-green); --tip-text: var(--tip-green-text); }
+.browser-tip.yellow { --tip: var(--tip-yellow); --tip-text: var(--tip-yellow-text); }
+.browser-tip b { color: var(--tip-text); }
+.browser-tip ul { margin: 6px 0 0; padding-inline-start: 1.2em; }
+.browser-tip li + li { margin-top: 4px; }
 
 textarea {
   width: 100%; min-height: 120px; resize: vertical; padding: 14px; border-radius: 10px;
@@ -186,7 +206,7 @@ th { color: var(--muted); font-weight: 600; }
 }
 .docs td code { white-space: normal; }
 
-footer { color: var(--muted); font-size: 0.9rem; padding-block: 28px 40px; border-top: 1px solid var(--line); margin-top: 40px; }
+footer { text-align: center; color: var(--muted); font-size: 0.9rem; padding-block: 28px 40px; border-top: 1px solid var(--line); margin-top: 40px; }
 footer a { color: var(--muted); }
 
 /* Hugging Face Space: the button that sends people to the full site */
