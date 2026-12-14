@@ -83,7 +83,7 @@ python check_timings.py                     # must end with ALL TIMING CHECKS PA
 ```
 
 Details, and every check against the original, are in the
-[port notes](https://github.com/KhaledElAnsari/nutuq/blob/main/voices/nabra/docs/PORT.md).
+[port notes](PORT.md).
 
 ## Licence and credits
 

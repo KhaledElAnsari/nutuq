@@ -85,7 +85,7 @@ python export_bayan_onnx.py --nemo Bayan-Arabic-TTS-v1.0.nemo --out ../web/model
 ```
 
 Details, and every check against the original, are in the
-[port notes](https://github.com/KhaledElAnsari/nutuq/blob/main/voices/bayan/docs/PORT.md).
+[port notes](PORT.md).
 
 ## Licence and credits
 

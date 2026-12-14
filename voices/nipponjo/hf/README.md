@@ -79,7 +79,7 @@ python3 -I export/make-config.py                                                
 ```
 
 Details, and every check against the original, are in the
-[port notes](https://github.com/KhaledElAnsari/nutuq/blob/main/voices/nipponjo/docs/PORT.md).
+[port notes](PORT.md).
 
 ## Licence and credits
 
