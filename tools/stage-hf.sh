@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Assembles one folder per Hugging Face model repo in build/hf/<repo>/, ready for `hf upload`:
-#   README.md (the model card, voices/<voice>/hf/README.md), LICENSE, onnx/ (model files), export/ (scripts)
+#   README.md (the model card, voices/<voice>/hf/README.md), PORT.md (voices/<voice>/docs/PORT.md), LICENSE,
+#   onnx/ (model files), export/ (scripts)
 # Model files come from the local, git-ignored model folders (voices/<voice>/web/model or voices/<voice>/model),
 # copied with APFS clones where possible (no extra disk space).
 #   tools/stage-hf.sh               all voices
@@ -66,6 +67,9 @@ for v in "${voices[@]}"; do
   dir="$OUT/$repo"
   rm -rf "$dir" && mkdir -p "$dir/onnx" "$dir/export"
   cp "voices/$v/hf/README.md" "$dir/README.md"
+  # The port notes, with a line under the title: their paths are relative to voices/<voice>/ in the GitHub repo
+  awk -v v="$v" 'NR==2 { print ""; print "> Also on GitHub: [voices/" v "/docs/PORT.md](https://github.com/KhaledElAnsari/nutuq/blob/main/voices/" v "/docs/PORT.md). Paths in these notes are relative to `voices/" v "/` in that repository." } { print }' \
+    "voices/$v/docs/PORT.md" > "$dir/PORT.md"
   licence "$v" "$dir"
   for f in $(files_of "$v"); do
     [ -e "$src/$f" ] || { echo "missing $src/$f (run the export first)" >&2; exit 1; }

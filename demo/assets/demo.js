@@ -13,8 +13,8 @@ const cfg = { voices: Object.keys(VOICES), maxLength: 2000, ...(window.NUTUQ_DEM
 const params = new URLSearchParams(location.search);
 const localModels = params.get("models") === "local";
 const autotest = params.get("autotest");
-const SAMPLE = "مَرْحَبًا بِكُمْ فِي نُطْق. هَذَا الصَّوْتُ يَعْمَلُ دَاخِلَ مُتَصَفِّحِكَ، دُونَ أَيِّ خَادِمٍ.";
-const SAMPLES = { bayan: "مَرْحَبًا بِكُمْ فِي نُطْق. هَذَا الصَّوْتُ يَعْمَلُ دَاخِلَ مُتَصَفِّحِكَ." };
+const SAMPLE = "مَرْحَباً بِكُمْ فِي نُطق. هَذَا الصَّوْتُ يَعْمَلُ دَاخِلَ مُتَصَفِّحِكَ، دُونَ أَيِّ خَادِم.";
+const SAMPLES = { bayan: "مَرْحَباً بِكُمْ فِي نُطق. هَذَا الصَّوْتُ يَعْمَلُ دَاخِلَ مُتَصَفِّحِكَ." };
 const sampleFor = (name) => SAMPLES[name] ?? SAMPLE;
 const LABEL = { listen: "Listen · استمع", replay: "Replay · أعد التشغيل" };
 

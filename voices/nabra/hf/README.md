@@ -21,6 +21,8 @@ tags:
 
 **▶ Try it live at [nutuq.khaledelansari.com](https://nutuq.khaledelansari.com/?utm_source=hf_model)**
 
+📖 **[The full story](PORT.md)**: what was changed, fixed and added against the original, and how each change was checked.
+
 [oddadmix/Nabra-82M-v0.1](https://huggingface.co/oddadmix/Nabra-82M-v0.1) (Kokoro-82M fine-tuned for Modern
 Standard Arabic, voice `af_msa`, 24 kHz) exported to ONNX to run in the browser on the user's device with
 onnxruntime-web. Part of [Nutuq](https://nutuq.khaledelansari.com), Arabic text-to-speech in the browser with word
@@ -83,7 +85,7 @@ python check_timings.py                     # must end with ALL TIMING CHECKS PA
 ```
 
 Details, and every check against the original, are in the
-[port notes](https://github.com/KhaledElAnsari/nutuq/blob/main/voices/nabra/docs/PORT.md).
+[port notes](PORT.md).
 
 ## Licence and credits
 

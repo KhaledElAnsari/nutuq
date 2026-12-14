@@ -67,6 +67,13 @@ header.top nav a:hover { color: var(--text); }
 .settings .options { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
 .settings label, .controls label { color: var(--muted); font-size: 0.92rem; display: flex; align-items: center; gap: 8px; }
 .settings .note { margin: 6px 0 0; min-height: 0; }
+.browser-tip {
+  margin: 0 0 16px; padding: 12px 16px;
+  border: 1px solid var(--accent); border-inline-start-width: 4px; border-radius: var(--radius);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--text); font-size: 1rem; line-height: 1.5;
+}
+.browser-tip b { color: var(--link); }
 
 textarea {
   width: 100%; min-height: 120px; resize: vertical; padding: 14px; border-radius: 10px;
