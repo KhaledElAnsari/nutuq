@@ -9,7 +9,7 @@
 
 **▶ Try it live at [nutuq.khaledelansari.com](https://nutuq.khaledelansari.com/?utm_source=github)**
 
-Nutuq runs Arabic text-to-speech in the browser, on the user's device, with word timings. There is no server: the
+Nutuq runs Arabic text-to-speech in the browser, on the user's device. There is no server: the
 model downloads once from Hugging Face, the browser caches it, and onnxruntime-web runs it on WebGPU or WebAssembly.
 
 Each voice is a port of an open Arabic TTS model. Every port is checked against the original Python pipeline: same

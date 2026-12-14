@@ -27,7 +27,7 @@ npm login
 git push -u origin develop
 git push origin develop:main          # or merge develop into main through a pull request
 gh repo edit KhaledElAnsari/nutuq --homepage "https://nutuq.khaledelansari.com" \
-  --description "Arabic text-to-speech in the browser, on device, with word timings" \
+  --description "Arabic text-to-speech in the browser, on device" \
   --add-topic arabic --add-topic tts --add-topic text-to-speech --add-topic onnx --add-topic webgpu
 ```
 
@@ -49,7 +49,7 @@ The collection "Nutuq" (description and link to the site; add the four models an
 python3 - <<'PY'
 from huggingface_hub import create_collection, add_collection_item
 c = create_collection("Nutuq", namespace="nutuq-tts",
-    description="Arabic text-to-speech in the browser, on device, with word timings. Live: nutuq.khaledelansari.com")
+    description="Arabic text-to-speech in the browser, on device. Live: nutuq.khaledelansari.com")
 for r in ["piper-ar_JO-kareem-medium-ONNX", "Nabra-82M-ONNX", "tts-arabic-nipponjo-ONNX", "Bayan-Arabic-TTS-v1.0-ONNX"]:
     add_collection_item(c.slug, item_id=f"nutuq-tts/{r}", item_type="model")
 add_collection_item(c.slug, item_id="nutuq-tts/demo", item_type="space")   # after step 5

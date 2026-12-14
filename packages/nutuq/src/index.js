@@ -1,4 +1,4 @@
-// Nutuq: Arabic text-to-speech in the browser, on the user's device, with word timings.
+// Nutuq: Arabic text-to-speech in the browser, on the user's device.
 //
 //   import { createVoice } from "nutuq";
 //   const voice = await createVoice("kareem");                  // downloads the model once, then it is cached

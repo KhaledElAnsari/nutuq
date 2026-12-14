@@ -27,7 +27,7 @@ tags:
 
 [anwar-dev/Bayan-Arabic-TTS-v1.0](https://huggingface.co/anwar-dev/Bayan-Arabic-TTS-v1.0) (MagpieTTS, voice «مراد»,
 22,050 Hz) exported from NeMo to ONNX to run in the browser on the user's device with onnxruntime-web. Part of
-[Nutuq](https://nutuq.khaledelansari.com), Arabic text-to-speech in the browser with word timings.
+[Nutuq](https://nutuq.khaledelansari.com), Arabic text-to-speech in the browser.
 
 Every graph is checked against the original NeMo model (to ~1e-6) by the exporter. The browser keeps a KV cache, as
 NeMo's own cached inference path does.
