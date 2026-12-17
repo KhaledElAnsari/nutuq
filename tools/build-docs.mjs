@@ -1,22 +1,24 @@
-// Builds the docs page of the site from the package README:
-//   node tools/build-docs.mjs <out.html>      (tools/build-site.sh writes dist/site/docs.html)
-// The README is the one source: this turns it into HTML and puts it in the demo/docs.html template.
+// Builds a docs page of the site, in English from the package README or in Arabic from demo/ar/docs.md:
+//   node tools/build-docs.mjs <en|ar> <out.html>   (tools/build-site.sh writes dist/site/en/docs.html and ar/docs.html)
+// This turns the Markdown into HTML and puts it in the demo/<lang>/docs.html template.
 // A small Markdown converter, for what the README uses: headings, paragraphs, fenced code, tables, lists, inline
 // code, bold and links. Code gets the same colours as the code on the home page.
 import { readFileSync, writeFileSync } from "node:fs";
 
 const root = new URL("..", import.meta.url);
-const readme = readFileSync(new URL("packages/nutuq/README.md", root), "utf8");
-const template = readFileSync(new URL("demo/docs.html", root), "utf8");
-const out = process.argv[2];
-if (!out) throw new Error("usage: node tools/build-docs.mjs <out.html>");
+const [lang, out] = process.argv.slice(2);
+if (!["en", "ar"].includes(lang) || !out) throw new Error("usage: node tools/build-docs.mjs <en|ar> <out.html>");
+const source = lang === "ar" ? "demo/ar/docs.md" : "packages/nutuq/README.md";
+const readme = readFileSync(new URL(source, root), "utf8");
+const template = readFileSync(new URL(`demo/${lang}/docs.html`, root), "utf8");
+const COPY = lang === "ar" ? "نسخ" : "Copy";
 
 const REPO = "https://github.com/KhaledElAnsari/nutuq/blob/main/packages/nutuq/";
 const SITE = "https://nutuq.khaledelansari.com";
 const COPY_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const slug = (s) => s.toLowerCase().replace(/<[^>]+>/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const slug = (s) => s.toLowerCase().replace(/<[^>]+>/g, "").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");  // keeps Arabic letters
 
 /** Links in the README are relative to the package folder on GitHub; links to the site itself become local. */
 function href(url) {
@@ -50,7 +52,7 @@ function highlight(code) {
 function codeBlock(lang, code) {
   if (lang === "bash" || lang === "sh") {
     // One command per block: a copy icon in place of the prompt.
-    const button = `<button class="copy" type="button" data-copy="${esc(code)}" aria-label="Copy" title="Copy">${COPY_ICON}</button>`;
+    const button = `<button class="copy" type="button" data-copy="${esc(code)}" aria-label="${COPY}" title="${COPY}">${COPY_ICON}</button>`;
     return `<pre class="code"><code>${button}${esc(code)}</code></pre>`;
   }
   return `<pre class="code"><code>${lang === "js" ? highlight(code) : esc(code)}</code></pre>`;

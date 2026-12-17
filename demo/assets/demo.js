@@ -15,7 +15,37 @@ const localModels = params.get("models") === "local";
 const autotest = params.get("autotest");
 const SAMPLE = "مَرْحَباً بِكُمْ فِي نُطق. هَذَا الصَّوْتُ يَعْمَلُ دَاخِلَ مُتَصَفِّحِكَ، دُونَ أَيِّ خَادِم.";
 const sampleFor = () => SAMPLE;  // every voice reads the same sample
-const LABEL = { listen: "Listen · استمع", replay: "Replay · أعد التشغيل" };
+// The page's language picks the interface text: the English pages (and the Space) use EN, the Arabic pages AR.
+const EN = {
+  listen: "Listen · استمع", replay: "Replay · أعد التشغيل", loaded: "Loaded.",
+  firstPlay: (size) => `First play downloads ${size}, then it is cached.`,
+  count: (n, max) => `This limit is for the demo only, not the models · ${n} / ${max}`,
+  downloading: (file, pct) => (pct === undefined ? `Downloading ${file}…` : `Downloading ${file} · ${pct}%`),
+  preparing: (file) => `Preparing ${file}…`,
+  replaying: "Replaying.", generating: "Generating…", done: "Done.",
+  part: (i, n, rtf) => `Part ${i} of ${n} ready · ${rtf}× real time to generate`,
+  failed: (msg) => `Could not read this: ${msg}`,
+  description: (name) => VOICES[name].description,
+  size: (s) => s,
+};
+const AR = {
+  listen: "استمع", replay: "أعد التشغيل", loaded: "جاهز.",
+  firstPlay: (size) => `يُنزِّل التشغيل الأول ${size}، ثم يحفظه المتصفح.`,
+  count: (n, max) => `هذا الحد للعرض التجريبي فقط، لا للنماذج · ${n} / ${max}`,
+  downloading: (file, pct) => (pct === undefined ? `جارٍ تنزيل ${file}…` : `جارٍ تنزيل ${file} · ${pct}%`),
+  preparing: (file) => `جارٍ تجهيز ${file}…`,
+  replaying: "يُعاد التشغيل.", generating: "جارٍ التوليد…", done: "انتهى.",
+  part: (i, n, rtf) => `الجزء ${i} من ${n} جاهز · زمن التوليد ${rtf}× من مدة الصوت`,
+  failed: (msg) => `تعذّرت قراءة النص: ${msg}`,
+  description: (name) => ({
+    kareem: "صوت رجالي بلكنة أردنية، من نموذج Piper ar_JO-kareem-medium (VITS). سريع، ويُشكِّل النص بنفسه.",
+    nabra: "نموذج Nabra-82M، وهو نسخة من Kokoro-82M مضبوطة للعربية الفصحى، بالصوت af_msa.",
+    nipponjo: "نموذج Mixer-TTS-128 مع Vocos بتردد 22 كيلوهرتز من إعداد nipponjo، بأربعة متحدثين. للاستخدام غير التجاري فقط.",
+    bayan: "نموذج Bayan Arabic TTS v1.0 (MagpieTTS)، بصوت «مراد». كبير وبطيء: يحتاج إلى واجهة رسوميات الويب (WebGPU) ليقترب من السرعة الفعلية.",
+  })[name] ?? VOICES[name].description,
+  size: (s) => s.replace(" MB", " ميغابايت").replace(" GB", " غيغابايت"),
+};
+const T = document.documentElement.lang === "ar" ? AR : EN;
 
 const $ = (id) => document.getElementById(id);
 const els = {
@@ -64,7 +94,7 @@ function renderVoices() {
     b.setAttribute("aria-checked", String(name === selected));
     b.innerHTML = `<strong></strong><span></span>`;
     b.querySelector("strong").textContent = v.name;
-    b.querySelector("span").textContent = v.download[precision()] ?? Object.values(v.download)[0];
+    b.querySelector("span").textContent = T.size(v.download[precision()] ?? Object.values(v.download)[0]);
     b.addEventListener("click", () => selectVoice(name));
     els.voices.append(b);
   }
@@ -81,19 +111,19 @@ function selectVoice(name) {
 
 function refresh() {
   const v = VOICES[selected];
-  const size = v.download[precision()] ?? Object.values(v.download)[0];
+  const size = T.size(v.download[precision()] ?? Object.values(v.download)[0]);
   const ready = loaded?.key === voiceKey();
   // With a precision picker the download note sits under it, and each voice button shows its size.
-  const download = els.precision ? "" : `First play downloads ${size}, then it is cached.`;
-  els.note.textContent = `${v.description} ${ready ? "Loaded." : download}`.trim();
+  const download = els.precision ? "" : T.firstPlay(size);
+  els.note.textContent = `${T.description(selected)} ${ready ? T.loaded : download}`.trim();
   if (els.speakerRow) els.speakerRow.hidden = !v.speakers;
-  if (els.count) els.count.textContent = `This limit is for the demo only, not the models · ${els.text.value.length} / ${cfg.maxLength}`;
+  if (els.count) els.count.textContent = T.count(els.text.value.length, cfg.maxLength);
   updateButtons();
 }
 
 function updateButtons() {
   const haveTake = take?.key === takeKey();
-  els.play.textContent = haveTake ? LABEL.replay : LABEL.listen;
+  els.play.textContent = haveTake ? T.replay : T.listen;
   els.play.disabled = busy;
   els.regenerate.hidden = !haveTake;
   els.regenerate.disabled = busy;
@@ -111,14 +141,14 @@ async function ensureVoice() {
   const promise = createVoice(name, {
     device: device(),
     precision: variant(name, device(), precision()),
-    ...(localModels ? { baseUrl: new URL(`./models/${name}/`, document.baseURI).href } : {}),
-    ortUrl: new URL("./vendor/ort/ort.webgpu.min.mjs", document.baseURI).href,
+    ...(localModels ? { baseUrl: new URL(`../models/${name}/`, import.meta.url).href } : {}),
+    ortUrl: new URL("../vendor/ort/ort.webgpu.min.mjs", import.meta.url).href,  // site root, beside assets/
     onProgress: (p) => {
       if (p.stage === "download" && p.totalBytes) {
         const pct = Math.round((p.loaded / p.totalBytes) * 100);
-        setStatus(`Downloading ${p.file} · ${pct}%`, pct / 100);
-      } else if (p.stage === "download") setStatus(`Downloading ${p.file}…`);
-      else if (p.stage === "session") setStatus(`Preparing ${p.file}…`);
+        setStatus(T.downloading(p.file, pct), pct / 100);
+      } else if (p.stage === "download") setStatus(T.downloading(p.file));
+      else if (p.stage === "session") setStatus(T.preparing(p.file));
     },
   });
   loading = { key, promise };
@@ -174,7 +204,7 @@ async function replay() {
   const run = ++runId;
   await beginPlayback();
   for (const p of take.parts) schedule(p.buffer, p.words);
-  setStatus("Replaying.", null);
+  setStatus(T.replaying, null);
   updateButtons();
   whenDone(run, "");
 }
@@ -193,7 +223,7 @@ async function generate() {
     const voice = await ensureVoice();
     if (run !== runId) return;
     refresh();
-    setStatus("Generating…");
+    setStatus(T.generating);
     const t0 = performance.now();
     let seconds = 0;
     for await (const part of voice.stream(text, options())) {
@@ -204,17 +234,17 @@ async function generate() {
       schedule(buffer, part.words);
       seconds += buffer.duration;
       const rtf = (performance.now() - t0) / 1000 / seconds;
-      setStatus(`Part ${part.index + 1} of ${part.count} ready · ${rtf.toFixed(2)}× real time to generate`, (part.index + 1) / part.count);
+      setStatus(T.part(part.index + 1, part.count, rtf.toFixed(2)), (part.index + 1) / part.count);
     }
     take = { key, parts };  // only a complete take can be replayed
     busy = false;
     updateButtons();
-    whenDone(run, "Done.");
+    whenDone(run, T.done);
     window.__result = { voice: selected, device: device(), precision: precision(), threads: voice.threads, seconds,
       rtf: (performance.now() - t0) / 1000 / seconds,
       words: playing.spans.map((w) => [w.el.textContent, +w.start.toFixed(2), +w.end.toFixed(2)]) };
   } catch (e) {
-    if (run === runId) finish(`Could not read this: ${e.message}`);
+    if (run === runId) finish(T.failed(e.message));
     window.__result = { voice: selected, error: String(e?.message || e) };
     console.error(e);
   } finally {

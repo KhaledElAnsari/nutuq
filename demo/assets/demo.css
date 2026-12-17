@@ -51,6 +51,10 @@ a { color: var(--link); }
   box-shadow: 0 2px 6px rgb(0 0 0 / 0.25);
 }
 @media (max-width: 600px) { .ribbon { width: 90px; height: 90px; } .ribbon span { top: 18px; right: -44px; font-size: 0.7rem; } }
+/* Right to left (the Arabic pages): the ribbon moves to the top-left corner. */
+[dir="rtl"] .ribbon { right: auto; left: 0; }
+[dir="rtl"] .ribbon span { right: auto; left: -38px; transform: rotate(-45deg); }
+@media (max-width: 600px) { [dir="rtl"] .ribbon span { right: auto; left: -44px; } }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 header.top { display: flex; align-items: center; gap: 12px; padding-block: 4px; }
@@ -60,6 +64,13 @@ header.top .logo img { height: 112px; width: auto; margin-inline-start: -64px; }
 header.top nav { margin-inline-start: auto; display: flex; gap: 16px; flex-wrap: wrap; }
 header.top nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
 header.top nav a:hover { color: var(--text); }
+.menu-toggle {
+  display: none; align-items: center; justify-content: center; margin-inline-start: auto; width: 44px; height: 44px;
+  background: none; border: 1px solid var(--line); border-radius: 10px; color: var(--text); cursor: pointer;
+}
+.menu-toggle svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+header.top nav a.support { display: inline-flex; align-items: center; gap: 6px; }
+header.top nav a.support svg { fill: none; stroke: #f472b6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }  /* pink-400 coffee cup */
 
 .hero { padding-block: 4px 20px; }
 .hero h1 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); line-height: 1.2; margin: 0 0 12px; font-weight: 600; }
@@ -172,6 +183,13 @@ pre.code .c { color: var(--c); font-style: italic; }
   .flow .arrow::before { content: "↓"; }
   .flow .arrow.feed::before { content: "←"; }
 }
+/* Right to left the grid mirrors, so the arrows that point along the row turn round. */
+[dir="rtl"] .flow .arrow::before { content: "←"; }
+[dir="rtl"] .flow .arrow.feed::before { content: "↓"; }
+@media (max-width: 640px) {
+  [dir="rtl"] .flow .arrow::before { content: "↓"; }
+  [dir="rtl"] .flow .arrow.feed::before { content: "→"; }
+}
 .copy {
   display: inline-grid; place-items: center; padding: 3px; margin-inline-end: 8px; vertical-align: -4px;
   background: none; border: 0; border-radius: 6px; color: var(--muted); cursor: pointer;
@@ -219,7 +237,15 @@ footer a { color: var(--muted); }
 .more small { display: block; font-weight: 500; opacity: 0.9; font-size: 0.9rem; }
 
 @media (max-width: 560px) {
-  header.top nav { display: none; }
+  header.top { position: relative; }
+  .menu-toggle { display: inline-flex; margin-inline-end: 18px; }  /* clear of the Beta ribbon */
+  header.top nav {
+    display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 20;
+    flex-direction: column; gap: 0; padding: 8px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+  }
+  header.top.open nav { display: flex; }
+  header.top nav a { padding: 10px 12px; font-size: 1rem; }
   header.top .logo img { height: 96px; margin-inline-start: -55px; }
   .buttons { margin-inline-start: 0; width: 100%; }
   .buttons button { flex: 1; }
