@@ -60,6 +60,8 @@ header.top .logo img { height: 112px; width: auto; margin-inline-start: -64px; }
 header.top nav { margin-inline-start: auto; display: flex; gap: 16px; flex-wrap: wrap; }
 header.top nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
 header.top nav a:hover { color: var(--text); }
+header.top nav a.support { display: inline-flex; align-items: center; gap: 6px; }
+header.top nav a.support svg { fill: none; stroke: #f472b6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }  /* pink-400 coffee cup */
 
 .hero { padding-block: 4px 20px; }
 .hero h1 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); line-height: 1.2; margin: 0 0 12px; font-weight: 600; }
