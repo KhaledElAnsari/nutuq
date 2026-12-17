@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Builds the two static sites from demo/ and packages/nutuq:
-#   dist/site/    nutuq.khaledelansari.com (all voices, and docs.html from the package README)
+#   dist/site/    nutuq.khaledelansari.com: Arabic pages in ar/ (the default), English in en/, and at the root
+#                 index.html and docs.html that send each visitor to their language (all voices; the English docs
+#                 come from the package README, the Arabic docs from demo/ar/docs.md)
 #   dist/space/   the Hugging Face Space nutuq-tts/demo (one voice, "See more here" button)
 # Both load the model files from the nutuq-tts Hugging Face repos at run time.
 #   tools/build-site.sh            then: python3 tools/serve.py dist/site
@@ -20,8 +22,12 @@ for out in dist/site dist/space; do
   cp "$BRAND"/web/* demo/site.webmanifest demo/social-card.png "$out/"
   cp "$BRAND"/logo/svg/nutqtts-horizontal.svg "$BRAND"/logo/svg/nutqtts-horizontal-light.svg "$BRAND"/logo/png/nutqtts-logo-1200.png "$out/brand/"
 done
-cp demo/index.html demo/_headers dist/site/
-node tools/build-docs.mjs dist/site/docs.html
+cp demo/index.html demo/docs.html demo/_headers dist/site/
+for lang in ar en; do
+  mkdir -p "dist/site/$lang"
+  cp "demo/$lang/index.html" "dist/site/$lang/"
+  node tools/build-docs.mjs "$lang" "dist/site/$lang/docs.html"
+done
 cp demo/space/index.html demo/space/README.md dist/space/
 tools/fetch-ort.sh dist/site dist/space
 if [ "${1:-}" = "--local-models" ]; then
