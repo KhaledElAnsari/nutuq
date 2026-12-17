@@ -60,6 +60,11 @@ header.top .logo img { height: 112px; width: auto; margin-inline-start: -64px; }
 header.top nav { margin-inline-start: auto; display: flex; gap: 16px; flex-wrap: wrap; }
 header.top nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
 header.top nav a:hover { color: var(--text); }
+.menu-toggle {
+  display: none; align-items: center; justify-content: center; margin-inline-start: auto; width: 44px; height: 44px;
+  background: none; border: 1px solid var(--line); border-radius: 10px; color: var(--text); cursor: pointer;
+}
+.menu-toggle svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 header.top nav a.support { display: inline-flex; align-items: center; gap: 6px; }
 header.top nav a.support svg { fill: none; stroke: #f472b6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }  /* pink-400 coffee cup */
 
@@ -221,7 +226,15 @@ footer a { color: var(--muted); }
 .more small { display: block; font-weight: 500; opacity: 0.9; font-size: 0.9rem; }
 
 @media (max-width: 560px) {
-  header.top nav { display: none; }
+  header.top { position: relative; }
+  .menu-toggle { display: inline-flex; margin-inline-end: 18px; }  /* clear of the Beta ribbon */
+  header.top nav {
+    display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 20;
+    flex-direction: column; gap: 0; padding: 8px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+  }
+  header.top.open nav { display: flex; }
+  header.top nav a { padding: 10px 12px; font-size: 1rem; }
   header.top .logo img { height: 96px; margin-inline-start: -55px; }
   .buttons { margin-inline-start: 0; width: 100%; }
   .buttons button { flex: 1; }
